@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # The Supabase URL and anon key are public by design and are compiled into the page.
+  # Without these two lines Netlify's secret scanner can mistake them for leaked secrets and fail the build.
+  # The real secrets (SUPABASE_SERVICE_ROLE_KEY, ADMIN_PASSCODE) are server-only and stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY"
+  SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
